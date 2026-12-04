@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+
+<Layout title="Política de cookies" description="Política de cookies de OdontoPla." noindex>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <h1 class="font-heading text-3xl font-extrabold" style="color: var(--color-navy)">Política de cookies</h1>
+    <p class="mt-2 text-sm text-[var(--color-muted)]">Última actualización: pendiente de publicación.</p>
+
+    <div class="mt-8 space-y-6 text-sm text-[var(--color-body)]">
+      <p>
+        Una cookie es un pequeño archivo que se almacena en tu navegador al visitar una web. Este sitio usa las
+        siguientes categorías de cookies:
+      </p>
+
+      <div class="rounded-2xl border border-[var(--color-border)] p-5">
+        <h2 class="font-heading text-base font-bold" style="color: var(--color-navy)">Necesarias</h2>
+        <p class="mt-1">
+          Imprescindibles para el funcionamiento del sitio, como recordar tu preferencia sobre cookies. No
+          requieren consentimiento.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border)] p-5">
+        <h2 class="font-heading text-base font-bold" style="color: var(--color-navy)">Análisis</h2>
+        <p class="mt-1">
+          Nos ayudarían a entender cómo se usa la web para mejorarla. Actualmente <strong>no tenemos ninguna
+          herramienta de analítica activa</strong>; si en el futuro se incorpora (p. ej. Google Analytics), solo
+          se activará si aceptas esta categoría en el panel de cookies.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border)] p-5">
+        <h2 class="font-heading text-base font-bold" style="color: var(--color-navy)">Publicidad</h2>
+        <p class="mt-1">
+          Se usarían para medir y personalizar futuras campañas de publicidad (p. ej. Meta Ads, Google Ads).
+          <strong>Actualmente no hay ninguna cookie de publicidad activa</strong>; se activarán únicamente si
+          aceptas esta categoría.
+        </p>
+      </div>
+
+      <h2 class="font-heading text-lg font-bold" style="color: var(--color-navy)">Cómo gestionar tus preferencias</h2>
+      <p>
+        Puedes cambiar tu decisión en cualquier momento desde el enlace "Preferencias de cookies" en el pie de
+        página, o eliminando las cookies desde la configuración de tu navegador.
+      </p>
+
+      <p class="text-xs text-[var(--color-muted)]">
+        Para más información sobre el uso de tus datos, consulta la
+        {' '}<a href="/politica-de-privacidad" class="underline">política de privacidad</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,71 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+
+const nav = [
+  { href: '/tratamientos', label: 'Tratamientos' },
+  { href: '/la-clinica', label: 'La clínica' },
+  { href: '/equipo', label: 'Equipo' },
+  { href: '/precios', label: 'Precios' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
+const legal = [
+  { href: '/aviso-legal', label: 'Aviso legal' },
+  { href: '/politica-de-privacidad', label: 'Política de privacidad' },
+  { href: '/politica-de-cookies', label: 'Política de cookies' },
+];
+
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.contact.address.mapsQuery)}`;
+---
+
+<footer style="background-color: var(--color-navy)" class="text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
+    <div class="md:col-span-1">
+      <a href="/" class="inline-block" aria-label={`${site.name} — inicio`}>
+        <img
+          src="/images/logo-odontopla-horizontal-blanco.webp"
+          alt={`${site.name} — ${site.slogan}`}
+          width="1644"
+          height="493"
+          class="h-14 w-auto"
+        />
+      </a>
+    </div>
+
+    <div>
+      <h3 class="font-heading text-sm font-semibold uppercase tracking-wide text-white/80">Clínica</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+        {nav.map((item) => <li><a href={item.href} class="hover:text-white">{item.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-heading text-sm font-semibold uppercase tracking-wide text-white/80">Contacto</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+        <li>
+          <a href={mapsHref} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+            {site.contact.address.street}, {site.contact.address.postalCode} {site.contact.address.city}
+          </a>
+        </li>
+        <li><a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`} class="hover:text-white">{site.contact.phone}</a></li>
+        <li><a href={`mailto:${site.contact.emailCorporate ?? site.contact.email}`} class="hover:text-white">{site.contact.emailCorporate ?? site.contact.email}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-heading text-sm font-semibold uppercase tracking-wide text-white/80">Legal</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+        {legal.map((item) => <li><a href={item.href} class="hover:text-white">{item.label}</a></li>)}
+        <li><a href="#" data-open-cookie-settings class="hover:text-white">Preferencias de cookies</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-6xl px-4 py-5 text-xs text-white/50 sm:px-6">
+      © {year} {site.name}. Todos los derechos reservados.
+    </p>
+  </div>
+</footer>

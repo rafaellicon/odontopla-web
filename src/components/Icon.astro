@@ -1,0 +1,88 @@
+---
+// Iconos de línea a medida, uno por tratamiento, pensados para leerse bien en
+// tamaño pequeño y para representar claramente cada especialidad (no es un
+// set de iconos genérico de UI).
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = 'h-6 w-6' } = Astro.props;
+
+const TOOTH_PATH =
+  'M12 2c-2 0-3 1-4.5 1S5 2 3.8 2.6C2.6 3.2 2 4.6 2.2 6.8c.2 2.4 1.3 4.4 1.9 7 .4 1.8.8 3.7 1.8 5 .6.8 1.4 1.2 2.1.6.8-.7.8-2.4 1-3.6.2-1 .5-1.8 1-1.8s.8.8 1 1.8c.2 1.2.2 2.9 1 3.6.7.6 1.5.2 2.1-.6 1-1.3 1.4-3.2 1.8-5 .6-2.6 1.7-4.6 1.9-7 .2-2.2-.4-3.6-1.6-4.2C19 2 17.5 3 16.5 3S14 2 12 2Z';
+
+// Cada icono es un fragmento de marcado SVG propio (no un path único), para
+// poder combinar formas (dientes, arcos de encía, estrellas, etc).
+const icons: Record<string, string> = {
+  // Odontología general: un diente simple.
+  tooth: `<path d="${TOOTH_PATH}"/>`,
+
+  // Implantología: corona sobre un poste roscado.
+  implant: `
+    <rect x="8" y="2.5" width="8" height="5.5" rx="1.8"/>
+    <path d="M12 8v2.5"/>
+    <path d="M8.7 10.5h6.6l-3.3 10.5-3.3-10.5Z"/>
+    <path d="M9.6 13.2h4.8M10.1 16h3.8M10.6 18.7h2.8"/>
+  `,
+
+  // Ortodoncia: brackets con arco.
+  aligner: `
+    <path d="M3 12.5h18"/>
+    <rect x="5" y="11" width="3" height="3" rx="0.6"/>
+    <rect x="10.5" y="11" width="3" height="3" rx="0.6"/>
+    <rect x="16" y="11" width="3" height="3" rx="0.6"/>
+    <path d="M6.5 14v2M12 14v2.6M17.5 14v2"/>
+  `,
+
+  // Estética dental: destello / brillo.
+  sparkle: `
+    <path d="M9 2 10.8 7.2 16 9 10.8 10.8 9 16 7.2 10.8 2 9 7.2 7.2Z"/>
+    <path d="M17.5 14 18.4 16.6 21 17.5 18.4 18.4 17.5 21 16.6 18.4 14 17.5 16.6 16.6Z"/>
+  `,
+
+  // Endodoncia: diente con el conducto radicular marcado.
+  root: `
+    <path d="M8 3.2c0-1.2 1.8-2.2 4-2.2s4 1 4 2.2c0 2-1 3-1 5v9.3a2 2 0 0 1-4 0V8.2c0-2-1-3-1-5Z"/>
+    <path d="M12 6.5v11" stroke-dasharray="1.6 1.6"/>
+  `,
+
+  // Periodoncia: encía y diente.
+  gum: `
+    <path d="M3 15.5c3.5-3.3 14.5-3.3 18 0"/>
+    <path d="M10 15V9.3c0-1.8.9-2.8 2-2.8s2 1 2 2.8V15"/>
+  `,
+
+  // Odontopediatría: diente con carita, para transmitir cercanía con niños.
+  child: `
+    <path d="${TOOTH_PATH}"/>
+    <circle cx="9.3" cy="8.2" r="0.9" fill="currentColor" stroke="none"/>
+    <circle cx="14.7" cy="8.2" r="0.9" fill="currentColor" stroke="none"/>
+    <path d="M9.3 11.5c.8 1 1.7 1.5 2.7 1.5s1.9-.5 2.7-1.5"/>
+  `,
+
+  // Rehabilitación oral: corona/prótesis.
+  crown: `<path d="M3 8l4 3 5-6 5 6 4-3-2 11H5L3 8Zm2 13h14"/>`,
+
+  // Cirugía oral: bisturí.
+  surgery: `
+    <path d="M3.5 20.5 10 14"/>
+    <path d="M10 14 17.5 6.5c1.2 1.2 1.2 2.5 0 3.7L13 14.7c-1.2 1.2-2.5 1.2-3.7 0Z"/>
+  `,
+};
+
+const svgInner = icons[name] ?? icons.tooth;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+  set:html={svgInner}
+/>

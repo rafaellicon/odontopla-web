@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const details: Record<string, { long: string; steps: string[] }> = {
+  'odontologia-general': {
+    long: 'La base de una boca sana: revisiones periódicas, limpiezas profesionales y tratamiento de caries antes de que se compliquen. Recomendamos una revisión al menos una vez al año.',
+    steps: ['Revisión y diagnóstico', 'Limpieza o tratamiento necesario', 'Recomendaciones de higiene', 'Seguimiento periódico'],
+  },
+  implantologia: {
+    long: 'Sustituimos piezas dentales perdidas por implantes de titanio integrados en el hueso, sobre los que se coloca una corona con aspecto y función natural.',
+    steps: ['Estudio y planificación', 'Colocación del implante', 'Periodo de cicatrización', 'Colocación de la corona definitiva'],
+  },
+  ortodoncia: {
+    long: 'Corregimos la posición de los dientes con brackets o alineadores transparentes, adaptando la técnica a cada caso y a cada momento de la vida.',
+    steps: ['Estudio ortodóncico', 'Elección de la técnica', 'Ajustes periódicos', 'Retención final'],
+  },
+  'estetica-dental': {
+    long: 'Mejoramos el aspecto de la sonrisa con carillas, blanqueamiento dental o un diseño de sonrisa completo, siempre cuidando la salud de la pieza.',
+    steps: ['Valoración estética', 'Propuesta de diseño', 'Ejecución del tratamiento', 'Revisión de resultado'],
+  },
+  endodoncia: {
+    long: 'Cuando la infección llega al nervio del diente, la endodoncia permite salvar la pieza en lugar de extraerla, eliminando el dolor y la infección.',
+    steps: ['Diagnóstico y anestesia', 'Limpieza del conducto', 'Sellado', 'Reconstrucción o corona'],
+  },
+  periodoncia: {
+    long: 'Cuidamos la salud de las encías y el hueso que sostiene los dientes, clave para evitar la pérdida dental a largo plazo.',
+    steps: ['Diagnóstico periodontal', 'Limpieza en profundidad', 'Control de la inflamación', 'Mantenimiento periódico'],
+  },
+  odontopediatria: {
+    long: 'Atención dental pensada para los más pequeños, con un trato paciente y cercano que ayuda a que las visitas al dentista no den miedo.',
+    steps: ['Primera visita sin tratamiento', 'Revisión y prevención', 'Tratamiento si es necesario', 'Educación en higiene'],
+  },
+  'rehabilitacion-oral': {
+    long: 'Cuando hace falta reconstruir varias piezas, planificamos una solución conjunta con prótesis fijas o removibles adaptadas a cada boca.',
+    steps: ['Estudio completo', 'Plan de rehabilitación', 'Fase protésica', 'Ajustes y revisión final'],
+  },
+  'cirugia-oral': {
+    long: 'Extracciones y otras intervenciones de cirugía menor, realizadas con anestesia local en un entorno seguro y controlado.',
+    steps: ['Valoración previa', 'Intervención', 'Instrucciones postoperatorias', 'Revisión de cicatrización'],
+  },
+};
+---
+
+<Layout
+  title="Tratamientos"
+  description="Odontología general, implantes, ortodoncia, estética dental y más en OdontoPla, tu clínica dental en Alicante."
+>
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h1 class="font-heading text-4xl font-extrabold" style="color: var(--color-navy)">
+      Toda la odontología que tu familia necesita
+    </h1>
+    <p class="mt-4 max-w-2xl text-[var(--color-body)]">
+      Trabajamos cada tratamiento con el mismo criterio: diagnóstico claro, explicación sin tecnicismos y un
+      presupuesto que conoces antes de empezar.
+    </p>
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      {
+        site.treatments.map((t) => (
+          <a href={`#${t.slug}`} class="rounded-full border border-[var(--color-border)] px-4 py-1.5 text-sm font-medium hover:border-[var(--color-royal)]">
+            {t.name}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 space-y-14">
+      {
+        site.treatments.map((t) => (
+          <article id={t.slug} class="scroll-mt-24 grid gap-8 border-t border-[var(--color-border)] pt-10 lg:grid-cols-3">
+            <div>
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl"
+                style="background-color: color-mix(in srgb, var(--color-royal) 12%, white)"
+              >
+                <Icon name={t.icon} class="h-6 w-6" />
+              </div>
+              <h2 class="font-heading mt-4 text-2xl font-bold" style="color: var(--color-navy)">
+                {t.name}
+              </h2>
+              <p class="mt-2 text-sm text-[var(--color-body)]">{details[t.slug]?.long ?? t.short}</p>
+            </div>
+            <div class="lg:col-span-2">
+              <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">Cómo lo hacemos</h3>
+              <ol class="mt-4 grid gap-4 sm:grid-cols-2">
+                {
+                  (details[t.slug]?.steps ?? []).map((step, i) => (
+                    <li class="flex gap-3 rounded-xl border border-[var(--color-border)] p-4">
+                      <span class="font-heading text-lg font-extrabold" style="color: var(--color-aux)">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span class="text-sm text-[var(--color-body)]">{step}</span>
+                    </li>
+                  ))
+                }
+              </ol>
+              <a href="/contacto" class="mt-5 inline-block text-sm font-semibold" style="color: var(--color-royal)">
+                Consultar sin compromiso →
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

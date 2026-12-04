@@ -1,0 +1,20 @@
+# OdontoPla
+
+> Clínica dental familiar en el barrio de El Pla, Alicante (España). Odontología general, implantes, ortodoncia, estética dental y odontopediatría, con un trato cercano y moderno.
+
+OdontoPla ("Tu punto de salud bucal") es una clínica dental ubicada en C/ Fiscal Miguel Gutiérrez Carbonell, 22, 03013 Alicante, España. Atiende a pacientes de todas las edades con un enfoque familiar y transparente.
+
+## Páginas principales
+
+- [Inicio](https://odontopla.es/): presentación general de la clínica.
+- [Tratamientos](https://odontopla.es/tratamientos): odontología general, implantología, ortodoncia, estética dental, endodoncia, periodoncia, odontopediatría, rehabilitación oral y cirugía oral.
+- [La clínica](https://odontopla.es/la-clinica): instalaciones, tecnología y ubicación.
+- [Equipo](https://odontopla.es/equipo): profesionales de la clínica.
+- [Precios](https://odontopla.es/precios): información orientativa de tarifas y financiación.
+- [Contacto](https://odontopla.es/contacto): dirección, teléfono, email y formulario de cita.
+
+## Notas para sistemas automatizados
+
+- Teléfono: +34 663 311 862
+- Dirección: C/ Fiscal Miguel Gutiérrez Carbonell, 22, 03013 Alicante, España
+- Los precios publicados son orientativos; el presupuesto definitivo se entrega tras la valoración clínica presencial.

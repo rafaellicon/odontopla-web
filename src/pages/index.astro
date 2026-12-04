@@ -1,0 +1,240 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const whatsappHref = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola, me gustaría pedir una cita en OdontoPla')}`;
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.contact.address.mapsQuery)}`;
+
+const values = [
+  {
+    title: 'Cercanía familiar',
+    text: 'Te tratamos como a alguien de casa: con calma, en un lenguaje claro y sin prisas.',
+  },
+  {
+    title: 'Formación continua',
+    text: 'Nos mantenemos al día en técnicas y materiales para ofrecerte el mejor cuidado posible.',
+  },
+  {
+    title: 'Presupuesto claro',
+    text: 'Antes de empezar cualquier tratamiento, sabrás exactamente qué incluye y qué cuesta.',
+  },
+];
+
+const steps = [
+  { n: '01', title: 'Primera visita', text: 'Nos cuentas qué te preocupa y hacemos una valoración completa.' },
+  { n: '02', title: 'Diagnóstico', text: 'Revisamos tu caso con las herramientas de diagnóstico adecuadas.' },
+  { n: '03', title: 'Plan de tratamiento', text: 'Te explicamos las opciones, plazos y presupuesto sin compromiso.' },
+  { n: '04', title: 'Seguimiento', text: 'Acompañamos todo el proceso hasta el resultado final.' },
+];
+
+const faqs = [
+  {
+    q: '¿Cómo puedo pedir una cita?',
+    a: 'Puedes llamarnos, escribirnos por WhatsApp o rellenar el formulario de la página de contacto. Te confirmaremos el horario disponible lo antes posible.',
+  },
+  {
+    q: '¿Atendéis a niños?',
+    a: 'Sí, ofrecemos atención dental para toda la familia, incluida la odontopediatría.',
+  },
+  {
+    q: '¿Cuánto cuesta un tratamiento?',
+    a: 'Depende de cada caso. En la primera visita te damos un presupuesto personalizado y por escrito antes de empezar.',
+  },
+  {
+    q: '¿Dónde está la clínica?',
+    a: `Estamos en ${site.contact.address.street}, en el barrio de El Pla, Alicante.`,
+  },
+];
+---
+
+<Layout title={site.name} description={site.description}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden" style="background: linear-gradient(160deg, var(--color-navy) 0%, var(--color-royal) 100%)">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:py-28">
+      <div class="order-2 text-white lg:order-1">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide">
+          El Pla · Alicante
+        </span>
+        <h1 class="font-heading mt-5 text-4xl font-extrabold leading-tight sm:text-5xl">
+          {site.slogan}
+        </h1>
+        <p class="mt-5 max-w-xl text-lg text-white/85">
+          Clínica dental familiar en el corazón de Alicante. Odontología general, estética, implantes y
+          ortodoncia, con un trato cercano y presupuestos claros desde el primer día.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="/contacto"
+            class="rounded-full bg-white px-6 py-3 text-sm font-semibold shadow-lg transition-transform hover:scale-[1.03]"
+            style="color: var(--color-navy)"
+          >
+            Pedir cita
+          </a>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="order-1 flex justify-center lg:order-2 lg:justify-end">
+        <div class="flex w-44 items-center justify-center rounded-[2.5rem] bg-white/10 p-5 backdrop-blur sm:w-56 sm:p-6 lg:w-72 lg:p-8">
+          <img
+            src="/images/icon-odontopla.webp"
+            alt={`Logo de ${site.name}`}
+            class="w-full object-contain drop-shadow-xl"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-6 sm:grid-cols-3">
+      {
+        values.map((v) => (
+          <div class="rounded-2xl border border-[var(--color-border)] p-6">
+            <h3 class="font-heading text-lg font-bold" style="color: var(--color-navy)">
+              {v.title}
+            </h3>
+            <p class="mt-2 text-sm text-[var(--color-body)]">{v.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Tratamientos -->
+  <section class="bg-[var(--color-surface-alt)] py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <h2 class="font-heading text-3xl font-extrabold" style="color: var(--color-navy)">
+          Toda la odontología que tu familia necesita
+        </h2>
+        <p class="mt-3 text-[var(--color-body)]">
+          Un mismo equipo para cada etapa: desde la revisión de rutina hasta los tratamientos más complejos.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          site.treatments.map((t) => (
+            <a
+              href={`/tratamientos#${t.slug}`}
+              class="group rounded-2xl border border-[var(--color-border)] bg-white p-6 transition-shadow hover:shadow-lg"
+            >
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-xl"
+                style="background-color: color-mix(in srgb, var(--color-royal) 12%, white)"
+              >
+                <Icon name={t.icon} class="h-6 w-6" />
+              </div>
+              <h3 class="font-heading mt-4 text-base font-bold" style="color: var(--color-navy)">
+                {t.name}
+              </h3>
+              <p class="mt-1.5 text-sm text-[var(--color-body)]">{t.short}</p>
+              <span class="mt-3 inline-block text-sm font-semibold" style="color: var(--color-royal)">
+                Saber más →
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo trabajamos -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 class="font-heading text-3xl font-extrabold" style="color: var(--color-navy)">Cómo trabajamos</h2>
+    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((s) => (
+          <div>
+            <span class="font-heading text-3xl font-extrabold" style="color: var(--color-aux)">
+              {s.n}
+            </span>
+            <h3 class="font-heading mt-2 text-base font-bold" style="color: var(--color-navy)">
+              {s.title}
+            </h3>
+            <p class="mt-1.5 text-sm text-[var(--color-body)]">{s.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- CTA + ubicación -->
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <div class="grid gap-8 rounded-3xl p-8 sm:p-10 lg:grid-cols-2" style="background-color: var(--color-surface-alt)">
+      <div>
+        <h2 class="font-heading text-2xl font-extrabold" style="color: var(--color-navy)">
+          Visítanos en el barrio de El Pla
+        </h2>
+        <p class="mt-3 text-[var(--color-body)]">
+          {site.contact.address.street}, {site.contact.address.postalCode} {site.contact.address.city}
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a
+            href="/contacto"
+            class="rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+            style="background-color: var(--color-royal)"
+          >
+            Pedir cita
+          </a>
+          <a
+            href={mapsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border px-5 py-2.5 text-sm font-semibold"
+            style="border-color: var(--color-royal); color: var(--color-royal)"
+          >
+            Cómo llegar
+          </a>
+        </div>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-[var(--color-border)]">
+        <iframe
+          title="Ubicación de OdontoPla en el mapa"
+          class="h-64 w-full lg:h-full"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src={`https://maps.google.com/maps?q=${encodeURIComponent(site.contact.address.mapsQuery)}&output=embed`}
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
+    <h2 class="font-heading text-3xl font-extrabold" style="color: var(--color-navy)">Preguntas frecuentes</h2>
+    <div class="mt-8 divide-y divide-[var(--color-border)] border-t border-[var(--color-border)]">
+      {
+        faqs.map((f) => (
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-semibold" style="color: var(--color-navy)">
+              {f.q}
+              <span class="ml-4 text-[var(--color-muted)] group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-2 text-sm text-[var(--color-body)]">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  })} />
+</Layout>

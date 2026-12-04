@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+
+<Layout title="Política de privacidad" description="Política de privacidad de OdontoPla." noindex>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <h1 class="font-heading text-3xl font-extrabold" style="color: var(--color-navy)">Política de privacidad</h1>
+    <p class="mt-2 text-sm text-[var(--color-muted)]">Última actualización: pendiente de publicación.</p>
+
+    <div class="mt-8 space-y-6 text-sm text-[var(--color-body)]">
+      <p class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-900">
+        <strong>Nota interna (eliminar antes de publicar):</strong> plantilla base conforme al RGPD y la LOPDGDD.
+        Como se tratan datos de salud (a través de las solicitudes de cita y, en el futuro, del historial
+        clínico), se recomienda revisión por un asesor legal/DPO antes de publicar, y completar los datos
+        marcados como pendientes.
+      </p>
+
+      <h2 class="font-heading text-lg font-bold" style="color: var(--color-navy)">1. Responsable del tratamiento</h2>
+      <p>
+        <strong>[PENDIENTE: nombre/razón social]</strong>, con NIF <strong>[PENDIENTE]</strong>, domicilio en
+        {site.contact.address.street}, {site.contact.address.postalCode} {site.contact.address.city}, y correo
+        de contacto {site.contact.emailCorporate ?? site.contact.email}.
+      </p>
+
+      <h2 class="font-heading text-lg font-bold" style="color: var(--color-navy)">2. Datos que tratamos y finalidad</h2>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Datos de contacto (nombre, teléfono, email) facilitados a través del formulario de contacto o WhatsApp, para gestionar tu solicitud de cita o consulta.</li>
+        <li>Datos de navegación (cookies), según se detalla en la <a href="/politica-de-cookies" class="underline">política de cookies</a>.</li>
+      </ul>
+
+      <h2 class="font-heading text-lg font-bold" style="color: var(--color-navy)">3. Legitimación</h2>
+      <p>
+        La base legal para el tratamiento de tus datos es tu consentimiento, otorgado al enviar el formulario
+        de contacto o al iniciar una conversación por WhatsApp o teléfono.
+      </p>
+
+      <h2 class="font-heading text-lg font-bold" style="color: var(--color-navy)">4. Destinatarios y encargados de tratamiento</h2>
+      <p>Tus datos no se ceden a terceros salvo obligación legal. Para el funcionamiento del sitio web utilizamos los siguientes proveedores, que actúan como encargados de tratamiento:</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Cloudflare, Inc.</strong> — alojamiento y entrega del sitio web.</li>
+        <li><strong>Google Ireland Limited (Google Workspace)</strong> — correo electrónico corporativo.</li>
+        <li><strong>Web3Forms</strong> — envío de los mensajes del formulario de contacto por email. <em>(Pendiente de activar; ver nota en Contacto.)</em></li>
+      </ul>
+
+      <h2 class="font-heading text-lg font-bold" style="color: var(--color-navy)">5. Conservación</h2>
+      <p>
+        Conservamos tus datos mientras sean necesarios para atender tu solicitud y, posteriormente, durante los
+        plazos legalmente exigibles.
+      </p>
+
+      <h2 class="font-heading text-lg font-bold" style="color: var(--color-navy)">6. Tus derechos</h2>
+      <p>
+        Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad
+        escribiendo a {site.contact.emailCorporate ?? site.contact.email}. También puedes reclamar ante la
+        Agencia Española de Protección de Datos (aepd.es).
+      </p>
+    </div>
+  </section>
+</Layout>

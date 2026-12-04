@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+
+const hasTeam = site.team.length > 0;
+---
+
+<Layout
+  title="Equipo"
+  description="Conoce al equipo de OdontoPla, tu clínica dental de confianza en Alicante."
+>
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h1 class="font-heading text-4xl font-extrabold" style="color: var(--color-navy)">Nuestro equipo</h1>
+    <p class="mt-4 max-w-2xl text-[var(--color-body)]">
+      Un equipo estable, cercano y en formación continua, para que siempre sepas quién te atiende.
+    </p>
+
+    {
+      hasTeam ? (
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {site.team.map((m) => (
+            <div class="rounded-2xl border border-[var(--color-border)] p-6">
+              {m.photo && <img src={m.photo} alt={m.name} class="h-20 w-20 rounded-full object-cover" />}
+              <h2 class="font-heading mt-4 text-lg font-bold" style="color: var(--color-navy)">
+                {m.name}
+              </h2>
+              <p class="text-sm font-semibold" style="color: var(--color-royal)">{m.role}</p>
+              {m.credential && <p class="mt-1 text-xs text-[var(--color-muted)]">{m.credential}</p>}
+              {m.bio && <p class="mt-3 text-sm text-[var(--color-body)]">{m.bio}</p>}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="mt-12 rounded-3xl p-10 text-center" style="background-color: var(--color-surface-alt)">
+          <p class="text-[var(--color-body)]">
+            Estamos preparando esta sección con la presentación de cada profesional del equipo. Mientras
+            tanto, resolvemos cualquier duda sobre quién te atenderá por teléfono o WhatsApp.
+          </p>
+          <a
+            href="/contacto"
+            class="mt-5 inline-block rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+            style="background-color: var(--color-royal)"
+          >
+            Contactar
+          </a>
+        </div>
+      )
+    }
+  </section>
+</Layout>

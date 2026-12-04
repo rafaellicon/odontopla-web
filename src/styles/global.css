@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* Fuentes autoalojadas (sin peticiones a Google Fonts, mejor privacidad/RGPD y rendimiento). */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-variable.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/roboto-variable.woff2") format("woff2-variations");
+}
+
+/*
+ * NOTA: "Meriva" (fuente oficial de titulares en el manual de marca) es una
+ * tipografía de pago sin licencia adquirida todavía. Mientras se obtienen los
+ * ficheros con licencia de uso web, usamos "Plus Jakarta Sans" (gratuita) como
+ * sustituta visual para titulares. Sustituir --font-heading cuando se tenga
+ * la fuente real.
+ */
+@theme {
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Roboto", ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta oficial OdontoPla (Manual de Identidad Visual v1.0, mayo 2026) */
+  --color-navy: #1a1a5e;
+  --color-navy-dark: #101040;
+  --color-royal: #4169e1;
+  --color-aux: #7ba7ff;
+  --color-sky: #00ace9;
+
+  --color-ink: #131a2b;
+  --color-body: #45526b;
+  --color-muted: #7c88a3;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f4f7fc;
+  --color-border: #e3e8f2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+}

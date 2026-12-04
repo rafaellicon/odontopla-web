@@ -1,0 +1,135 @@
+---
+// Banner de consentimiento de cookies (RGPD / LSSI). No carga ningún script de
+// analítica o publicidad por sí mismo: solo guarda la preferencia del usuario
+// en localStorage y dispara el evento "odontopla:consent" para que futuros
+// scripts (Google Analytics, Meta Pixel, etc.) decidan si deben cargarse.
+---
+
+<div
+  id="cookie-banner"
+  class="fixed inset-x-0 bottom-0 z-[100] hidden border-t border-[var(--color-border)] bg-white/98 p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur sm:p-6"
+  role="dialog"
+  aria-live="polite"
+  aria-label="Configuración de cookies"
+>
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <p class="text-sm text-[var(--color-body)]">
+      Usamos cookies propias necesarias para el funcionamiento de la web y, si lo aceptas, cookies de análisis y
+      publicidad para mejorar tu experiencia. Puedes aceptarlas, rechazarlas o configurarlas.
+      <a href="/politica-de-cookies" class="underline" style="color: var(--color-royal)">Más información</a>.
+    </p>
+    <div class="flex shrink-0 flex-wrap gap-2">
+      <button id="cookie-reject" type="button" class="rounded-full border border-[var(--color-border)] px-4 py-2 text-sm font-medium">
+        Rechazar
+      </button>
+      <button id="cookie-settings" type="button" class="rounded-full border border-[var(--color-border)] px-4 py-2 text-sm font-medium">
+        Configurar
+      </button>
+      <button
+        id="cookie-accept"
+        type="button"
+        class="rounded-full px-5 py-2 text-sm font-semibold text-white"
+        style="background-color: var(--color-royal)"
+      >
+        Aceptar todas
+      </button>
+    </div>
+  </div>
+
+  <div id="cookie-details" class="mx-auto mt-4 hidden max-w-6xl border-t border-[var(--color-border)] pt-4">
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <p class="text-sm font-semibold">Necesarias</p>
+        <p class="mt-1 text-xs text-[var(--color-muted)]">Imprescindibles para que la web funcione. Siempre activas.</p>
+      </div>
+      <div>
+        <label class="flex items-center gap-2 text-sm font-semibold">
+          <input type="checkbox" id="cookie-analytics" class="h-4 w-4" /> Análisis
+        </label>
+        <p class="mt-1 text-xs text-[var(--color-muted)]">Nos ayudan a entender cómo se usa la web (estadísticas anónimas).</p>
+      </div>
+      <div>
+        <label class="flex items-center gap-2 text-sm font-semibold">
+          <input type="checkbox" id="cookie-marketing" class="h-4 w-4" /> Publicidad
+        </label>
+        <p class="mt-1 text-xs text-[var(--color-muted)]">Para futuras campañas y medición de anuncios.</p>
+      </div>
+    </div>
+    <button
+      id="cookie-save"
+      type="button"
+      class="mt-4 rounded-full px-5 py-2 text-sm font-semibold text-white"
+      style="background-color: var(--color-navy)"
+    >
+      Guardar preferencias
+    </button>
+  </div>
+</div>
+
+<script>
+  type Consent = { necessary: true; analytics: boolean; marketing: boolean; ts: number };
+  const STORAGE_KEY = 'odontopla-cookie-consent';
+
+  function readConsent(): Consent | null {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as Consent) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveConsent(consent: Consent) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
+    } catch {
+      /* localStorage no disponible: la preferencia no persiste entre visitas */
+    }
+    window.dispatchEvent(new CustomEvent('odontopla:consent', { detail: consent }));
+  }
+
+  const banner = document.getElementById('cookie-banner');
+  const details = document.getElementById('cookie-details');
+  const analyticsInput = document.getElementById('cookie-analytics') as HTMLInputElement | null;
+  const marketingInput = document.getElementById('cookie-marketing') as HTMLInputElement | null;
+
+  const existing = readConsent();
+  if (!existing) {
+    banner?.classList.remove('hidden');
+  } else {
+    window.dispatchEvent(new CustomEvent('odontopla:consent', { detail: existing }));
+  }
+
+  document.getElementById('cookie-accept')?.addEventListener('click', () => {
+    saveConsent({ necessary: true, analytics: true, marketing: true, ts: Date.now() });
+    banner?.classList.add('hidden');
+  });
+
+  document.getElementById('cookie-reject')?.addEventListener('click', () => {
+    saveConsent({ necessary: true, analytics: false, marketing: false, ts: Date.now() });
+    banner?.classList.add('hidden');
+  });
+
+  document.getElementById('cookie-settings')?.addEventListener('click', () => {
+    details?.classList.toggle('hidden');
+  });
+
+  document.getElementById('cookie-save')?.addEventListener('click', () => {
+    saveConsent({
+      necessary: true,
+      analytics: Boolean(analyticsInput?.checked),
+      marketing: Boolean(marketingInput?.checked),
+      ts: Date.now(),
+    });
+    banner?.classList.add('hidden');
+  });
+
+  // Permite reabrir el panel desde el enlace "Preferencias de cookies" del footer.
+  document.querySelectorAll('[data-open-cookie-settings]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      banner?.classList.remove('hidden');
+      details?.classList.remove('hidden');
+    });
+  });
+</script>

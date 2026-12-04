@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+
+const sameAs = [site.social.instagram, site.social.facebook, site.social.googleBusiness].filter(
+  (v): v is string => Boolean(v)
+);
+
+const openingHoursSpecification = site.hours
+  ? site.hours.map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.days,
+      opens: h.time.split('–')[0]?.trim(),
+      closes: h.time.split('–')[1]?.trim(),
+    }))
+  : undefined;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  '@id': `${site.domain}/#clinica`,
+  name: site.name,
+  slogan: site.slogan,
+  description: site.description,
+  url: site.domain,
+  telephone: site.contact.phone,
+  email: site.contact.emailCorporate ?? site.contact.email,
+  image: `${site.domain}/images/og-cover.png`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.contact.address.street,
+    addressLocality: site.contact.address.city,
+    postalCode: site.contact.address.postalCode,
+    addressRegion: site.contact.address.region,
+    addressCountry: site.contact.address.country,
+  },
+  ...(openingHoursSpecification ? { openingHoursSpecification } : {}),
+  ...(sameAs.length ? { sameAs } : {}),
+  priceRange: '€€',
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

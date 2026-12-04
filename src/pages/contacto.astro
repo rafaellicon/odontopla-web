@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+
+const whatsappHref = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola, me gustaría pedir una cita en OdontoPla')}`;
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.contact.address.mapsQuery)}`;
+const hasFormBackend = Boolean(site.contactFormAccessKey);
+---
+
+<Layout
+  title="Contacto"
+  description="Pide tu cita en OdontoPla: teléfono, WhatsApp, email y formulario de contacto."
+>
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h1 class="font-heading text-4xl font-extrabold" style="color: var(--color-navy)">Hablemos</h1>
+    <p class="mt-4 max-w-2xl text-[var(--color-body)]">
+      Escríbenos, llámanos o pasa por la clínica. Te confirmaremos tu cita lo antes posible.
+    </p>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-2">
+      <div class="space-y-6">
+        <div class="rounded-2xl border border-[var(--color-border)] p-6">
+          <h2 class="font-heading text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">Teléfono</h2>
+          <a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`} class="mt-1 block text-lg font-bold" style="color: var(--color-navy)">
+            {site.contact.phone}
+          </a>
+        </div>
+        <div class="rounded-2xl border border-[var(--color-border)] p-6">
+          <h2 class="font-heading text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">WhatsApp</h2>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="mt-1 block text-lg font-bold" style="color: var(--color-navy)">
+            Escribir por WhatsApp
+          </a>
+        </div>
+        <div class="rounded-2xl border border-[var(--color-border)] p-6">
+          <h2 class="font-heading text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">Email</h2>
+          <a href={`mailto:${site.contact.emailCorporate ?? site.contact.email}`} class="mt-1 block text-lg font-bold break-all" style="color: var(--color-navy)">
+            {site.contact.emailCorporate ?? site.contact.email}
+          </a>
+        </div>
+        <div class="rounded-2xl border border-[var(--color-border)] p-6">
+          <h2 class="font-heading text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">Dirección</h2>
+          <p class="mt-1 text-[var(--color-body)]">
+            {site.contact.address.street}<br />
+            {site.contact.address.postalCode} {site.contact.address.city}
+          </p>
+          <a href={mapsHref} target="_blank" rel="noopener noreferrer" class="mt-2 inline-block text-sm font-semibold" style="color: var(--color-royal)">
+            Cómo llegar →
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border)] p-6 sm:p-8">
+        <h2 class="font-heading text-xl font-bold" style="color: var(--color-navy)">Formulario de contacto</h2>
+
+        {
+          hasFormBackend ? (
+            <form action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-4">
+              <input type="hidden" name="access_key" value={site.contactFormAccessKey ?? ''} />
+              <input type="hidden" name="subject" value="Nueva solicitud de cita — OdontoPla" />
+              <div>
+                <label for="name" class="text-sm font-medium">Nombre</label>
+                <input id="name" name="name" type="text" required class="mt-1 w-full rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="phone" class="text-sm font-medium">Teléfono</label>
+                <input id="phone" name="phone" type="tel" required class="mt-1 w-full rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="email" class="text-sm font-medium">Email</label>
+                <input id="email" name="email" type="email" required class="mt-1 w-full rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="message" class="text-sm font-medium">Mensaje</label>
+                <textarea id="message" name="message" rows="4" class="mt-1 w-full rounded-lg border border-[var(--color-border)] px-3 py-2 text-sm" />
+              </div>
+              <label class="flex items-start gap-2 text-xs text-[var(--color-muted)]">
+                <input type="checkbox" required class="mt-0.5" />
+                He leído y acepto la <a href="/politica-de-privacidad" class="underline">política de privacidad</a>.
+              </label>
+              <button type="submit" class="w-full rounded-full px-5 py-3 text-sm font-semibold text-white" style="background-color: var(--color-royal)">
+                Enviar solicitud
+              </button>
+            </form>
+          ) : (
+            <div class="mt-6 rounded-xl p-5 text-sm text-[var(--color-body)]" style="background-color: var(--color-surface-alt)">
+              <p>
+                El formulario está en configuración. Mientras tanto, la forma más rápida de contactar es por
+                teléfono o WhatsApp:
+              </p>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`} class="rounded-full px-5 py-2.5 text-sm font-semibold text-white" style="background-color: var(--color-royal)">
+                  Llamar
+                </a>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="rounded-full border px-5 py-2.5 text-sm font-semibold" style="border-color: var(--color-royal); color: var(--color-royal)">
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

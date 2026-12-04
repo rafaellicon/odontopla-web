@@ -1,0 +1,102 @@
+---
+import { site } from '../data/site';
+
+const nav = [
+  { href: '/', label: 'Inicio' },
+  { href: '/tratamientos', label: 'Tratamientos' },
+  { href: '/la-clinica', label: 'La clínica' },
+  { href: '/equipo', label: 'Equipo' },
+  { href: '/precios', label: 'Precios' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-[var(--color-border)] bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="flex items-center gap-2 shrink-0" aria-label={`${site.name} — inicio`}>
+      <img src="/images/icon-odontopla.webp" alt="" width="40" height="40" class="h-9 w-9 sm:h-10 sm:w-10 object-contain" />
+      <span class="font-heading text-lg font-extrabold tracking-tight sm:text-xl">
+        <span style="color: var(--color-navy)">Odonto</span><span style="color: var(--color-royal)">Pla</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-6 lg:flex" aria-label="Navegación principal">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="text-sm font-medium transition-colors hover:text-[var(--color-royal)]"
+            style={currentPath === item.href ? 'color: var(--color-royal)' : 'color: var(--color-ink)'}
+            aria-current={currentPath === item.href ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`} class="text-sm font-semibold" style="color: var(--color-navy)">
+        {site.contact.phone}
+      </a>
+      <a
+        href="/contacto"
+        class="rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform hover:scale-[1.03]"
+        style="background-color: var(--color-royal)"
+      >
+        Pedir cita
+      </a>
+    </div>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-border)] lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Abrir menú"
+    >
+      <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="hidden border-t border-[var(--color-border)] bg-white lg:hidden" aria-label="Navegación móvil">
+    <div class="flex flex-col gap-1 px-4 py-3 sm:px-6">
+      {
+        nav.map((item) => (
+          <a href={item.href} class="rounded-lg px-2 py-2.5 text-sm font-medium hover:bg-[var(--color-surface-alt)]">
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="/contacto"
+        class="mt-2 rounded-full px-5 py-2.5 text-center text-sm font-semibold text-white"
+        style="background-color: var(--color-royal)"
+      >
+        Pedir cita
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    iconOpen?.classList.toggle('hidden', isOpen);
+    iconClose?.classList.toggle('hidden', !isOpen);
+  });
+</script>
